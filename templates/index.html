@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Explorer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="container">
+            <h2 class="logo">Book Explorer</h2>
+            <p>Explore. Discover. Read.</p>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+
+            <h1>Discover Your Next Favourite Book</h1>
+
+            <p>
+                Explore thousands of books and find your next great read.
+            </p>
+
+            <!-- Search Form -->
+            <form action="/" method="GET" class="search-form">
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search books or authors..."
+                    value="{{ search_query }}"
+                    required
+                >
+
+                <button type="submit">Search</button>
+
+            </form>
+
+        </div>
+    </section>
+
+    <!-- Book Results -->
+    <main class="container results-section">
+
+        {% if search_query %}
+
+            <h2 class="section-title">
+                Search Results for "{{ search_query }}"
+            </h2>
+
+            {% if error_message %}
+
+                <p class="error-message">
+                    {{ error_message }}
+                </p>
+
+            {% else %}
+
+                <div class="book-grid">
+
+                    {% for book in books %}
+
+                        <div class="book-card">
+
+                            {% if book.get("cover_i") %}
+
+                                <img
+                                    class="book-cover"
+                                    src="https://covers.openlibrary.org/b/id/{{ book.get('cover_i') }}-M.jpg"
+                                    alt="Cover of {{ book.get('title', 'Book') }}"
+                                >
+
+                            {% else %}
+
+                                <div class="no-cover">
+                                    No cover available
+                                </div>
+
+                            {% endif %}
+
+                            <div class="book-details">
+
+                                <h3>
+                                    {{ book.get("title", "Unknown Title") }}
+                                </h3>
+
+                                <p>
+                                    <strong>Author:</strong>
+                                    {{ book.get("author_name", ["Unknown Author"]) | join(", ") }}
+                                </p>
+
+                                <p>
+                                    <strong>First Published:</strong>
+                                    {{ book.get("first_publish_year", "Unknown") }}
+                                </p>
+
+                                <p>
+                                    <strong>Editions:</strong>
+                                    {{ book.get("edition_count", "Unknown") }}
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        {% else %}
+
+            <div class="welcome-message">
+                <h2>Start Exploring!</h2>
+                <p>
+                    Enter a book title or author name above
+                    to discover interesting books.
+                </p>
+            </div>
+
+        {% endif %}
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Book Explorer | Powered by Open Library API</p>
+    </footer>
+
+</body>
+
+</html>
